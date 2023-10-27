@@ -13,15 +13,16 @@ BigGAN은 ProGAN-like 아키텍처를 사용하지 않아도 high-definition이�
 
 
 ## Spectral normalization
-Spectral normalization is an important method to stabilize GAN training and it has
-been used in a lot of recent state-of-the-art GANs. Unlike batch normalization or other
-normalization methods that normalize the activation, spectral normalization normalizes
-the weights instead. The aim of spectral normalization is to limit the growth of the
-weights, so the networks adhere to the 1-Lipschitz constraint. This has proved effective in
-stabilizing GAN training, as we learned in Chapter 3, Generative Adversarial Network.
-We will revise WGANs to give us a better understanding of the idea behind spectral
-normalization. The WGAN discriminator (also known as the critic) needs to keep its
-prediction to small numbers to meet the 1-Lipschtiz constraint. WGANs do this by
+Spectral normalization은 GAN학습을 안정화시키는 중요한 방법이다. 
+batch normalization과 다른 normalization처럼 activation을 normalize하는 것과 달리 spectral normalization은 weight를 normalize한다.
+이 normalization은 weight가 커지는것을 제한하는데 초점을 뒀다. 그래서 network가 1-Lipschitz constraint를 준수하는데 도움을 준다.
+그래서 이건 3장에서 GAN을 배웠던 것처럼 안정적인 GAN학습에 효과적이다!
+
+우리는 spectral normalization 이면의 잘 이해하려고 WGAN을 수정할거다.
+
+WGAN의 discriminator(also known as the critic)은 1-Lipschtiz constaint를 만나게 하려고 prediction을 작은 숫자로 유지해야된다
+
+WGANs do this by
 naively clipping the weights to the range of [-0.01, 0.01].
 This is not a reliable method as we need to fine-tune the clipping range, which is a
 hyperparameter. It would be nice if there was a systematic way to enforce the 1-Lipschitz

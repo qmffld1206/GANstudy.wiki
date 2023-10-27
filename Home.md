@@ -21,10 +21,10 @@ batch normalization과 다른 normalization처럼 activation을 normalize하는 
 우리는 spectral normalization 이면의 잘 이해하려고 WGAN을 수정할거다.
 
 WGAN의 discriminator(also known as the critic)은 1-Lipschtiz constaint를 만나게 하려고 prediction을 작은 숫자로 유지해야된다
+WGAN은 가중치를 [-0.01, 0.01]로 naively하게 자릅니다.
+이건 reliable한 방법이 아닌데 hyperparamgeter range를 clipping하는 fine-tune이 필요하다.
+systematic하게 1-Lipschitz constraint를 강화하는 방법이라면 좋다.
 
-WGANs do this by
-naively clipping the weights to the range of [-0.01, 0.01].
-This is not a reliable method as we need to fine-tune the clipping range, which is a
 hyperparameter. It would be nice if there was a systematic way to enforce the 1-Lipschitz
 constraint without the use of hyperparameters, and spectral normalization is the tool we
 need for that. In essence, spectral normalization normalizes the weights by dividing by

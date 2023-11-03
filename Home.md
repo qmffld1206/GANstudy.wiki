@@ -23,9 +23,63 @@ batch normalization과 다른 normalization처럼 activation을 normalize하는 
 WGAN의 discriminator(also known as the critic)은 1-Lipschtiz constaint를 만나게 하려고 prediction을 작은 숫자로 유지해야된다
 WGAN은 가중치를 [-0.01, 0.01]로 naively하게 자릅니다.
 이건 reliable한 방법이 아닌데 hyperparamgeter range를 clipping하는 fine-tune이 필요하다.
-systematic하게 1-Lipschitz constraint를 강화하는 방법이라면 좋다.
+systematic하게 1-Lipschitz constraint를 강화하는 방법이라면 좋다. 또, spectral normalization이 우리가 필요한 too이다.
+중요한 건,spectral normalization은 weight를 그들의 spectral norms로 dividing해서 normalize한다는 것이다.
 
-hyperparameter. It would be nice if there was a systematic way to enforce the 1-Lipschitz
-constraint without the use of hyperparameters, and spectral normalization is the tool we
-need for that. In essence, spectral normalization normalizes the weights by dividing by
-their spectral norms.
+### Understanding spectral norm
+
+선형대수로 한 번 spectral norm이 뭔지 보겠습니다. 
+우선, eigenvector에 대해서 설명해보겠습니다.
+
+$A v = \lambda v$
+
+Here A is a square matrix, v is the eigenvector, and the lambda is its eigenvalue.
+We'll try to understand the terms using a simple example. Let's say that v is a vector of
+position (x, y) and A is a linear transformation as follows:
+
+$$A =
+ \begin{pmatrix}
+  a & b \\
+  c & d \\
+ \end{pmatrix} \$$ 
+
+$$v = 
+\begin{pmatrix}
+x \\
+y\\
+\end{pmatrix} \$$
+
+If we multiply A with v, we'll get a new position with a change of direction as follows:
+
+$$A v =
+ \begin{pmatrix}
+  a x + b y \\
+  c x + d y \\
+ \end{pmatrix} \$$ 
+
+eigenvectors는 A가 곱해져도 direction이 변하지 않고 scale만 해주는 거다.
+
+즉, $Av = \lambda v$를 만족하는 vector v를 eigenvector, $\lambda$를 eigenvalue라고 한다,
+예)
+
+$$A =
+ \begin{pmatrix}
+  4 & 2 \\
+  3 & 5 \\
+ \end{pmatrix} \$$ 
+
+eigenvalue $$\lambda = 7 $$
+
+eigenvector 
+
+$$v = 
+\begin{pmatrix}
+2 \\
+3 \\
+\end{pmatrix} \$$
+
+이 eigenvector, eigenvalue는 여러개가 나올 수 있는데, spectral norm은 sqrt(larget eigenvalue)이다.
+non-square matrix는 singular value decomposition (SVD)같은 계산을 통해서 구해야 한다.
+
+
+### Implementing spectral normalization
